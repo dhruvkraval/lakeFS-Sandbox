@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "key_prefix": "benchmarks/delete-s3",
+    "delete_batch_size": 1000,
+    "object_size_bytes": 10000,
+    "iterations": 1,
+    "commit_after_upload": false,
+    "run_gc_after_delete": true,
+    "wait_for_hard_delete": false
+  },
+  "scenarios": [
+    {
+      "name": "s3-mid-random-distributed",
+      "description": "2k keys randomly distributed across prefixes - test S3 hard delete with multiple prefixes",
+      "object_count": 50000,
+      "key_pattern": "random",
+      "prefixes": [
+        "benchmarks/delete-s3/random/a",
+        "benchmarks/delete-s3/random/b",
+        "benchmarks/delete-s3/random/c"
+      ],
+      "run_gc_after_delete": true,
+      "wait_for_hard_delete": true
+    }
+  ]
+}
+
